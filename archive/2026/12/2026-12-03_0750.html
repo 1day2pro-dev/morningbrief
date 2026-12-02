@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>한국시장 모닝브리프 2026.12.03</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --bg:#eef1f6;--white:#ffffff;--card:#ffffff;
+  --text:#111827;--text2:#374151;--text3:#6b7280;
+  --up:#059669;--up-bg:#d1fae5;--up-border:#6ee7b7;
+  --down:#dc2626;--down-bg:#fee2e2;--down-border:#fca5a5;
+  --blue:#2563eb;--blue-bg:#dbeafe;
+  --purple:#7c3aed;--purple-bg:#ede9fe;
+  --gold:#d97706;--gold-bg:#fef3c7;
+  --cyan:#0891b2;--cyan-bg:#cffafe;
+  --pink:#db2777;--pink-bg:#fce7f3;
+  --border:#d1d5db;--shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+
+html,body{height:100%;overflow:hidden;font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);}
+
+.update-badge{position:fixed;top:16px;right:20px;z-index:200;font-size:12px;color:#fbbf24;background:#1e3a8a;padding:5px 14px;border-radius:8px;font-weight:600;pointer-events:none;border:1px solid rgba(251,191,36,0.5);}
+
+.carousel{width:100%;height:100vh;}
+.slides-wrapper{display:flex;height:calc(100vh - 90px);transition:transform 0.5s cubic-bezier(0.4,0,0.2,1);}
+.slide{min-width:100vw;height:100%;padding:28px 48px;overflow-y:auto;display:flex;flex-direction:column;}
+.slide-fill{flex:1;display:flex;flex-direction:column;}
+
+.bottom-bar{position:fixed;bottom:0;left:0;right:0;height:90px;background:var(--white);border-top:2px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;z-index:100;}
+.progress-bar{position:fixed;bottom:90px;left:0;height:4px;background:linear-gradient(90deg,var(--blue),var(--purple));transition:width 0.5s;z-index:101;}
+.slide-counter{font-size:15px;color:var(--text3);font-weight:600;min-width:70px;}
+.slide-counter span{color:var(--text);font-weight:800;font-size:20px;}
+.slide-dots{display:flex;gap:3px;flex:1;justify-content:center;flex-wrap:nowrap;max-width:1100px;overflow:hidden;}
+.dot-item{display:flex;flex-direction:column;align-items:center;cursor:pointer;padding:6px 4px;border-radius:6px;transition:all 0.2s;min-width:60px;}
+.dot-item:hover{background:var(--blue-bg);}
+.dot-bar{width:40px;height:4px;border-radius:2px;background:#d1d5db;transition:all 0.3s;margin-bottom:6px;}
+.dot-item.active .dot-bar{background:var(--blue);width:56px;}
+.dot-label{font-size:11px;color:var(--text3);font-weight:600;white-space:nowrap;}
+.dot-item.active .dot-label{color:var(--blue);font-weight:800;}
+.nav-buttons{display:flex;gap:8px;align-items:center;min-width:180px;justify-content:flex-end;}
+.nav-btn{width:44px;height:44px;border-radius:10px;border:2px solid var(--border);background:var(--white);color:var(--text);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;font-weight:700;}
+.nav-btn:hover{background:var(--blue-bg);border-color:var(--blue);}
+.auto-btn{padding:8px 16px;border-radius:8px;border:2px solid var(--border);background:var(--white);color:var(--text2);font-size:13px;cursor:pointer;font-family:inherit;font-weight:600;}
+.auto-btn.on{background:var(--blue-bg);border-color:var(--blue);color:var(--blue);}
+
+.stag{font-size:20px;text-transform:uppercase;letter-spacing:3px;font-weight:800;padding:10px 22px;border-radius:8px;display:inline-block;margin-bottom:10px;}
+.stag.blue{background:var(--blue-bg);color:var(--blue);}
+.stag.green{background:var(--up-bg);color:var(--up);}
+.stag.red{background:var(--down-bg);color:var(--down);}
+.stag.purple{background:var(--purple-bg);color:var(--purple);}
+.stag.gold{background:var(--gold-bg);color:var(--gold);}
+.stag.cyan{background:var(--cyan-bg);color:var(--cyan);}
+.stag.pink{background:var(--pink-bg);color:var(--pink);}
+.stitle{font-size:44px;font-weight:900;margin-bottom:20px;line-height:1.2;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow);}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.up{color:var(--up);}.dn{color:var(--down);}.fw8{font-weight:800;}.flex1{flex:1;}
+
+/* Title slide */
+.title-slide{background:linear-gradient(135deg,#e0e7ff 0%,#f3e8ff 40%,#d1fae5 100%);padding:20px 48px 20px;gap:14px;overflow:hidden;}
+.title-row{display:grid;grid-template-columns:2.6fr 0.6fr;gap:16px;flex:1;min-height:0;overflow:hidden;}
+
+.hero-card{background:var(--white);border-radius:18px;box-shadow:0 6px 20px rgba(30,58,138,0.08);padding:16px 40px;display:flex;align-items:center;justify-content:center;gap:28px;border:1px solid rgba(255,255,255,0.8);text-align:center;flex-shrink:0;height:106px;}
+.hero-date-chip{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:8px 20px;border-radius:16px;font-size:20px;font-weight:700;flex-shrink:0;}
+.hero-title{font-size:52px;font-weight:900;letter-spacing:-2px;color:var(--text);line-height:1;}
+.hero-sub{font-size:22px;color:var(--text3);font-weight:500;flex-shrink:0;}
+
+.sum-list{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;flex:1;min-height:0;align-content:start;overflow-y:auto;}
+.sum-row{display:flex;flex-direction:column;gap:8px;padding:14px 18px;border-radius:14px;background:var(--white);border:1px solid var(--border);cursor:pointer;transition:all 0.15s;font-family:inherit;text-align:left;width:100%;}
+.sum-row:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 4px 12px rgba(30,58,138,0.12);}
+.sum-tag{font-size:26px;font-weight:900;padding:8px 18px;border-radius:16px;white-space:nowrap;align-self:flex-start;}
+.sum-tag.gd{background:var(--gold-bg);color:var(--gold);}
+.sum-tag.up{background:var(--up-bg);color:var(--up);}
+.sum-tag.pu{background:var(--purple-bg);color:var(--purple);}
+.sum-tag.pk{background:var(--pink-bg);color:var(--pink);}
+.sum-tag.bl{background:var(--blue-bg);color:var(--blue);}
+.sum-tag.cy{background:var(--cyan-bg);color:var(--cyan);}
+.sum-tag.dn{background:var(--down-bg);color:var(--down);}
+.sum-desc{font-size:24px;color:var(--text);line-height:1.4;font-weight:700;word-break:keep-all;}
+
+.tcard{background:var(--white);border-radius:20px;box-shadow:0 8px 28px rgba(30,58,138,0.10);padding:22px 28px;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,0.8);}
+.tcard.flex-main{flex:1;min-height:0;}
+.tcard-header{display:flex;align-items:center;gap:12px;margin-bottom:14px;padding-bottom:12px;border-bottom:2px dashed var(--border);}
+.tcard-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.tcard-icon.picks{background:linear-gradient(135deg,#fef3c7,#fbbf24);}
+.tcard-icon.sector{background:linear-gradient(135deg,#dbeafe,#7c3aed);color:#fff;}
+.tcard-title{font-size:28px;font-weight:900;color:var(--text);}.tcard-title br{display:block;}
+.tcard-sub{font-size:15px;color:var(--text3);font-weight:600;margin-top:3px;}
+
+.picks-grid{display:flex;flex-direction:column;gap:7px;flex:1;}
+.pick-pill{background:linear-gradient(135deg,#ffffff,#f1f5f9);border:2px solid #bfdbfe;border-radius:10px;padding:8px 14px;box-shadow:0 2px 6px rgba(0,0,0,0.04);font-size:17px;font-weight:800;color:var(--text);display:flex;align-items:center;justify-content:center;transition:all 0.15s;text-align:center;}
+.pick-pill:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 4px 12px rgba(30,58,138,0.15);}
+
+.opinion-box{border-left:6px solid var(--blue);padding:26px 30px;border-radius:14px;background:var(--white);font-size:20px;color:var(--text);line-height:1.85;font-weight:500;box-shadow:var(--shadow);}
+.opinion-box p{margin-bottom:10px;}.opinion-box p:last-child{margin-bottom:0;}
+.highlight{background:linear-gradient(180deg,transparent 60%,#fde68a 60%);font-weight:700;}
+.news-body b,.opinion-box b,.sector-analysis b{background:linear-gradient(180deg,transparent 60%,#fde68a 60%);font-weight:700;}
+
+.kwsum-row{display:flex;align-items:flex-start;gap:14px;padding:12px 18px;background:var(--white);border:1px solid var(--border);border-radius:10px;margin-bottom:6px;}
+.kwsum-tag{font-size:13px;font-weight:800;padding:5px 12px;border-radius:16px;white-space:nowrap;flex-shrink:0;min-width:110px;text-align:center;}
+.kwsum-desc{font-size:17px;color:var(--text2);line-height:1.55;font-weight:500;flex:1;}
+
+/* Market indicators bar */
+.mkt-bar{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap;}
+.mkt-item{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:12px 16px;flex:1;min-width:120px;text-align:center;box-shadow:var(--shadow);}
+.mkt-label{font-size:12px;color:var(--text3);font-weight:700;margin-bottom:4px;}
+.mkt-val{font-size:20px;font-weight:900;letter-spacing:-0.5px;}
+.mkt-chg{font-size:13px;font-weight:700;margin-top:2px;}
+.op-sections{display:flex;flex-direction:column;gap:12px;flex:1;}
+.op-block{background:var(--white);border-radius:14px;padding:14px 20px;box-shadow:var(--shadow);border-left:5px solid var(--blue);}
+.op-block.positive{border-left-color:var(--up);padding:12px 18px;}
+.op-block.risk{border-left-color:var(--down);padding:12px 18px;}
+.op-block.summary{border-left-color:var(--purple);background:linear-gradient(135deg,#faf5ff,#f5f3ff);}
+.op-block-title{font-size:22px;font-weight:900;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.op-block p{font-size:20px;color:var(--text);line-height:1.75;font-weight:500;margin-bottom:6px;}
+.op-block p:last-child{margin-bottom:0;}
+.op-sectors{display:flex;flex-wrap:wrap;gap:12px;}
+.op-sector-pill{padding:12px 24px;border-radius:20px;font-size:24px;font-weight:800;}
+
+.news-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:26px 30px;box-shadow:var(--shadow);display:flex;flex-direction:column;}
+.news-headline{font-size:34px;font-weight:800;color:var(--text);line-height:1.35;margin-bottom:14px;}
+.news-url{font-size:13px;color:var(--blue);text-decoration:none;word-break:break-all;margin-bottom:14px;display:inline-block;font-weight:500;opacity:0.85;}
+.news-url:hover{text-decoration:underline;opacity:1;}
+.news-body{font-size:24px;color:var(--text2);line-height:1.8;font-weight:400;flex:1;margin-bottom:18px;}
+.news-body p{margin-bottom:10px;}.news-body p:last-child{margin-bottom:0;}
+.news-stocks{border-top:1px dashed var(--border);padding-top:12px;}
+.stocks-toggle{
+  display:inline-flex;align-items:center;gap:8px;cursor:pointer;
+  background:var(--pink-bg);color:var(--pink);padding:10px 22px;border-radius:20px;
+  font-size:17px;font-weight:800;border:2px solid var(--pink);transition:all 0.2s;
+  user-select:none;
+}
+.stocks-toggle:hover{background:var(--pink);color:#fff;}
+.stocks-toggle .arrow{transition:transform 0.3s;display:inline-block;}
+.stocks-toggle.open .arrow{transform:rotate(90deg);}
+.stocks-list{display:none;flex-wrap:wrap;gap:9px;margin-top:10px;}
+.stocks-list.show{display:flex;}
+.stock-pill{background:var(--pink-bg);color:var(--pink);padding:8px 18px;border-radius:18px;font-size:17px;font-weight:800;}
+.stock-pill.up,.stock-pill.dn,.stock-pill.gd,.stock-pill.pu,.stock-pill.cy,.stock-pill.pk{background:var(--pink-bg);color:var(--pink);}
+.news-single{padding:30px 36px;}
+
+.sec-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.sec-count{font-size:14px;color:var(--text3);font-weight:700;padding:6px 14px;background:var(--bg);border-radius:20px;}
+</style>
+</head>
+<body>
+
+<div class="update-badge">업데이트: 2026-12-03 07:50</div>
+
+<div class="carousel">
+  <div class="progress-bar" id="progressBar"></div>
+  <div class="slides-wrapper" id="slidesWrapper">
+
+
+<!-- S1: Title -->
+<div class="slide title-slide" data-label="타이틀">
+  <div class="hero-card">
+    <div class="hero-date-chip">&#128200; 2026.12.03 (목)</div>
+    <div class="hero-title">한국시장 모닝브리프</div>
+    <div class="hero-sub">Korea Market Morning Brief</div>
+  </div>
+  <div class="title-row">
+    <div class="tcard flex-main">
+      <div class="tcard-header">
+        <div class="tcard-icon sector">&#128204;</div>
+        <div>
+          <div class="tcard-title">핵심 키워드 및 이슈</div>
+          <div class="tcard-sub">섹터를 클릭하면 해당 페이지로 이동합니다</div>
+        </div>
+      </div>
+      <div class="sum-list">
+        <button class="sum-row" onclick="go(2)"><span class="sum-tag bl">반도체/메모리</span><span class="sum-desc">엔비디아 3% 하락…예산 825조원 확정</span></button>
+        <button class="sum-row" onclick="go(3)"><span class="sum-tag bl">반도체/메모리</span><span class="sum-desc">젠슨 황, GTC 깜짝 등장⋯"국가안보 항상 염두에 둬야"</span></button>
+        <button class="sum-row" onclick="go(4)"><span class="sum-tag bl">반도체/메모리</span><span class="sum-desc">"美법무, 엔비디아에 소환장…메가스피드·슈퍼마이크로 참고인"</span></button>
+        <button class="sum-row" onclick="go(5)"><span class="sum-tag bl">반도체/메모리</span><span class="sum-desc">"美 데이터센터 전력난 풀리나"…삼전닉스 수혜 기대</span></button>
+        <button class="sum-row" onclick="go(6)"><span class="sum-tag bl">반도체/소재</span><span class="sum-desc">삼성전기, 中 톈진공장 MLCC 생산라인 증설…美 '관세 리스크' 정면 돌파</span></button>
+        <button class="sum-row" onclick="go(7)"><span class="sum-tag bl">건설</span><span class="sum-desc">배 만드는 삼성중공업, 삼성전자發 매출 1년 새 55배나 급증한 까닭은</span></button>
+        <button class="sum-row" onclick="go(8)"><span class="sum-tag bl">화장품</span><span class="sum-desc">한국콜마, 계열사 설비까지 동원해 국내 설비 증설…해외 가동률은 주춤</span></button>
+        <button class="sum-row" onclick="go(9)"><span class="sum-tag bl">클라우드 컴퓨팅</span><span class="sum-desc">스노우플레이크, 실적 가이던스 상향에 시간 외서 8% 상승</span></button>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-header">
+        <div class="tcard-icon picks">&#11088;</div>
+        <div>
+          <div class="tcard-title">오늘의 이슈<br>TOP PICKs</div>
+          <div class="tcard-sub">핵심 종목 10선</div>
+        </div>
+      </div>
+      <div class="picks-grid">
+        <div class="pick-pill"><a href="https://www.tradingview.com/chart/?symbol=KRX%3A005930" target="_blank" style="color:inherit;text-decoration:none;">삼성전자</a></div>
+        <div class="pick-pill"><a href="https://www.tradingview.com/chart/?symbol=KRX%3A000660" target="_blank" style="color:inherit;text-decoration:none;">SK하이닉스</a></div>
+        <div class="pick-pill"><a href="https://www.tradingview.com/chart/?symbol=KRX%3A009150" target="_blank" style="color:inherit;text-decoration:none;">삼성전기</a></div>
+        <div class="pick-pill"><a href="https://www.tradingview.com/chart/?symbol=KRX%3A018260" target="_blank" style="color:inherit;text-decoration:none;">삼성에스디에스</a></div>
+        <div class="pick-pill"><a href="https://www.tradingview.com/chart/?symbol=KRX%3A042700" target="_blank" style="color:inherit;text-decoration:none;">한미반도체</a></div>
+        <div class="pick-pill"><a href="https://www.tradingview.com/chart/?symbol=KRX%3A010140" target="_blank" style="color:inherit;text-decoration:none;">삼성중공업</a></div>
+        <div class="pick-pill"><a href="https://www.tradingview.com/chart/?symbol=KRX%3A161890" target="_blank" style="color:inherit;text-decoration:none;">한국콜마</a></div>
+        <div class="pick-pill"><a href="https://www.tradingview.com/chart/?symbol=KRX%3A064400" target="_blank" style="color:inherit;text-decoration:none;">LG씨엔에스</a></div>
+        <div class="pick-pill"><a href="https://www.tradingview.com/chart/?symbol=KRX%3A000990" target="_blank" style="color:inherit;text-decoration:none;">DB하이텍</a></div>
+        <div class="pick-pill"><a href="https://www.tradingview.com/chart/?symbol=KRX%3A001820" target="_blank" style="color:inherit;text-decoration:none;">삼화콘덴서</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- S2: Opinion (structured) -->
+<div class="slide" data-label="의견·키워드">
+  <div class="slide-fill">
+
+    <div class="op-sections">
+      <div class="op-block" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 22px;">
+        <div class="op-block-title" style="margin-bottom:0;font-size:22px;">&#128269; 오늘 주목할 섹터</div>
+          <span class="op-sector-pill" style="background:var(--blue-bg);color:var(--blue);">반도체/메모리</span>
+          <span class="op-sector-pill" style="background:var(--blue-bg);color:var(--blue);">반도체/소재</span>
+          <span class="op-sector-pill" style="background:var(--blue-bg);color:var(--blue);">건설</span>
+          <span class="op-sector-pill" style="background:var(--blue-bg);color:var(--blue);">화장품</span>
+          <span class="op-sector-pill" style="background:var(--blue-bg);color:var(--blue);">클라우드 컴퓨팅</span>
+      </div>
+      <div class="op-block">
+        <div class="op-block-title" style="font-size:22px;">&#128202; 마켓 포인트</div>
+        <p>■ 전일 미국 시장은 다우가 7거래일 연속 상승하며 금융·산업주 중심의 뚜렷한 섹터 로테이션이 나타났으나, 나스닥은 <b>엔비디아</b>의 대중 수출규제 압박과 법무부 소환장 보도가 겹치며 기술주 전반이 조정을 받아 혼조세로 마감했음.</p>
+        <p>■ 이는 AI 성장 <b>모멘텀</b> 자체가 훼손된 것이 아니라 지정학적 노이즈가 단기 변수로 작용한 것으로, 구조적 AI 수요는 여전히 견고한 것으로 판단됨.</p>
+        <p>■ 첫째 주목 섹터는 반도체/메모리임.</p>
+        <p>■ 미국 하원이 에너지 인프라 인허가 개혁 법안(BAAJA)을 통과시키면서 AI <b>데이터센터</b>의 전력 공급 병목 해소가 가시화됐음.</p>
+        <p>■ 여기에 북미 빅테크가 메모리 업체와의 장기공급<b>계약</b>(LTA) 체결 이후에도 서버 D램 추가 주문을 확대하고 있다는 점은 <b>삼성전자</b>·<b>SK하이닉스</b>의 실적 가시성을 높이는 핵심 팩트로 작용할 전망임.</p>
+        <p>■ 둘째 주목 섹터는 반도체 소재·부품임.</p>
+        <p>■ 삼성전기가 AI 서버용 MLCC <b>공급 부족</b>에 대응해 중국 톈진 공장 생산능력을 <span class="highlight">20%</span> 확대하기로 한 것은 단순 증설이 아니라 <b>엔비디아</b>와의 반도체 기판·MLCC <b>협력</b> 확대라는 구조적 <b>수혜</b>가 현실화되고 있다는 증거임.</p>
+        <p>■ 미국의 고강도 관세 리스크에도 적극적 증설을 결정한 것은 <b>수주</b> 가시성에 대한 경영진의 강한 자신감을 반영한 것으로 해석됨.</p>
+        <p>■ 셋째 주목 섹터는 클라우드·IT서비스임.</p>
+        <p>■ 스노우플레이크가 3분기 매출을 전년 대비 <span class="highlight">43%</span> 성장시키고 연간 가이던스를 상향 조정하며 시간 외 <span class="highlight">8%</span> <b>급등</b>한 것은 기업들의 클라우드 데이터 분석 투자가 가속화되고 있음을 보여주는 강력한 시그널임.</p>
+        <p>■ 이 흐름은 국내 삼성에스디에스·LG씨엔에스 등 클라우드 기반 IT서비스 기업에 대한 리레이팅 기대감을 자극하는 촉매가 될 전망임.</p>
+        <p>■ 전반적으로 <b>AI 인프라</b> 투자의 구조적 확장이 재확인된 장세로, <b>엔비디아</b> 단기 노이즈에 흔들리지 않고 국내 반도체·부품·IT서비스 <b>수혜</b>주 중심의 선별 매수 전략이 유효한 국면임.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;">
+        <div class="op-block positive" style="flex:1;">
+          <div class="op-block-title" style="color:var(--up);font-size:22px;">&#9989; 긍정 포인트</div>
+        <p>■ 미국 에너지 인프라 인허가 개혁 법안(BAAJA)이 하원을 통과해 트럼프 대통령 서명만 남긴 상황으로, AI <b>데이터센터</b> 전력 병목 해소가 임박하면서 <b>삼성전자</b>·<b>SK하이닉스</b>의 서버 메모리 수요 추가 확대가 기대됨.</p>
+        <p>■ 스노우플레이크의 클라우드 데이터 분석 매출 <span class="highlight">43%</span> 성장·가이던스 상향은 AI 클라우드 수요 붐이 수치로 확인됐음을 뜻하며, 삼성에스디에스·LG씨엔에스의 클라우드 전환 <b>수혜</b> 기대감도 <b>동반 상승</b>할 전망임.</p>
+        <p>■ 삼성전기가 <b>엔비디아</b>와의 <b>협력</b> 확대를 배경으로 톈진 MLCC 공장 증설을 결정한 것은 AI 서버 부품 수요의 구조적 성장을 직접적으로 반영하는 것으로, 삼화콘덴서 등 경쟁 소재 업체에도 <b>수혜</b> 기대감이 확산될 수 있음.</p>
+        <p>■ 삼성중공업의 <b>삼성전자</b> 반도체 공장 건설 매출이 1년 새 55배 <b>급증</b>한 사실은 반도체 설비투자 사이클의 강도를 실증하며, 반도체 팹 연관 건설·엔지니어링 업체 전반의 <b>수주</b> <b>모멘텀</b>이 지속될 것으로 예상됨.</p>
+        </div>
+        <div class="op-block risk" style="flex:1;">
+          <div class="op-block-title" style="color:var(--down);font-size:22px;">&#9888;&#65039; 리스크 포인트</div>
+        <p>■ 미국 법무부가 AI 반도체 대중 밀수 의혹 수사와 관련해 <b>엔비디아</b>에 소환장을 발부했다는 보도는 대중 수출<b>규제 강화</b>의 전조로 해석될 수 있으며, 중국 매출 비중이 높은 국내 <b>반도체 장비</b>·부품주에 직접적 타격이 예상됨.</p>
+        <p>■ 젠슨 황 CEO의 미국 상원 청문회(한국시간 4일 0시) 결과에 따라 추가적인 대중 반도체 수출<b>규제 강화</b> 가능성이 제기될 수 있어, 오늘 장 후반부까지 기술주 전반의 단기 변동성 확대 위험이 존재함.</p>
+        <p>■ 한국콜마의 미국 신공장 완공 이후 고객사 주문 조정이 겹치며 해외 법인 가동률이 <b>하락세</b>로 전환된 것은 <b>K뷰티</b> ODM 섹터의 미국 수요 <b>모멘텀</b>이 일시적 조정 구간에 진입했음을 시사하며, 에이피알·진코스텍 등 미국향 매출 비중이 높은 종목에 주의가 필요함.</p>
+        </div>
+      </div>
+      <div class="op-block summary">
+        <div class="op-block-title" style="color:var(--purple);font-size:22px;">&#128172; 종합 의견</div>
+        <p>■ 오늘장은 <b>반도체/메모리·반도체/소재·건설·화장품</b> 섹터에 집중할 필요가 있음.</p>
+        <p>■ 에너지 관련 변동성도 주시하며 <span class="highlight">섹터별 차별화된 접근</span>이 핵심임.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- 반도체/메모리 -->
+<div class="slide" data-label="반도체/메모">
+  <div class="slide-fill">
+    <div class="sec-header">
+      <div>
+        <div class="stag blue">&#128196; 반도체/메모리</div>
+        <div class="stitle">엔비디아 3% 하락…예산 825조원 확정</div>
+      </div>
+    </div>
+    <div class="news-card news-single flex1">
+      <div class="news-headline">엔비디아 3% 하락…예산 825조원 확정</div>
+      <a href="http://www.newskr.kr/news/articleView.html?idxno=108495" target="_blank" class="news-url">newskr.kr</a>
+      <div class="news-body">
+          <p>■ [센트럴경제 = ]<b>엔비디아</b> 주가가 미국 의회의 대중국 수출통제 압박에 2일(현지시간) <span class="highlight">3%</span> 넘게 하락했음.</p>
+          <p>■ 국내에서는 2일 밤 국회를 통과한 825조원 규모 내년 예산과 3일 오후 나오는 가계 자산·주택가격 통계에 관심이 모임.</p>
+          <p>■ 다우존스30 산업평균지수는 <span class="highlight">0.63%</span> 오른 5만1257.32로 장을 마쳐 7거래일 연속 올랐음.</p>
+          <p>■ 반면 기술주 중심의 나스닥종합지수는 <span class="highlight">0.45%</span> 내린 2만4689.01에 마감했음.</p>
+          <p>■ <b>엔비디아</b>가 <span class="highlight">3.1%</span> 내린 151.84달러로 장을 마친 영향이 컸음.</p>
+      </div>
+      <div class="news-stocks">
+        <span class="stocks-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('show');">관련주 <span class="arrow">&#9654;</span></span>
+        <div class="stocks-list">
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A005930" target="_blank" class="stock-pill" style="text-decoration:none;">삼성전자</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A000660" target="_blank" class="stock-pill" style="text-decoration:none;">SK하이닉스</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A006400" target="_blank" class="stock-pill" style="text-decoration:none;">삼성SDI</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A066570" target="_blank" class="stock-pill" style="text-decoration:none;">LG전자</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A000990" target="_blank" class="stock-pill" style="text-decoration:none;">DB하이텍</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A042700" target="_blank" class="stock-pill" style="text-decoration:none;">한미반도체</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 반도체/메모리 -->
+<div class="slide" data-label="반도체/메모">
+  <div class="slide-fill">
+    <div class="sec-header">
+      <div>
+        <div class="stag blue">&#128196; 반도체/메모리</div>
+        <div class="stitle">젠슨 황, GTC 깜짝 등장⋯"국가안보 항상 염두에 둬야"</div>
+      </div>
+    </div>
+    <div class="news-card news-single flex1">
+      <div class="news-headline">젠슨 황, GTC 깜짝 등장⋯"국가안보 항상 염두에 둬야"</div>
+      <a href="https://www.viva100.com/article/20261203500044" target="_blank" class="news-url">viva100.com</a>
+      <div class="news-body">
+          <p>■ 젠슨 황 <b>엔비디아</b> 최고경영자(CEO)가 미국 상원 청문회 출석을 하루 앞두고 워싱턴DC에서 열린 회사 개발자회의(GTC)에 깜짝 등장했음.</p>
+          <p>■ 2일(현지시간) AP통신과 블룸버그통신, CNBC 등에 따르면 황 CEO는 이날 사전 예고 없이 GTC DC 행사장을 찾았음.</p>
+          <p>■ 전시 공간을 둘러보며 임원들과 대화를 나눈 그는 참석자들로부터 "<b>사랑해요, 젠슨</b>"이라는 환호를 받았음.</p>
+          <p>■ 황 CEO는 이어 저스틴 보이타노 <b>엔비디아</b> 부사장과 에밀 마이클 미 국방부 최고기술책임자(CTO) 겸 연구공학 담당 차관 등이 참석한 인공지능(AI) 에이전트 시대의 안전·보안을 주제로 한 패널 토의에도 모습을 드러냈음.</p>
+          <p>■ 그가 무대에 오르자 600여명의 참석자가 박수와 환호로 맞이했음.</p>
+      </div>
+      <div class="news-stocks">
+        <span class="stocks-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('show');">관련주 <span class="arrow">&#9654;</span></span>
+        <div class="stocks-list">
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A005930" target="_blank" class="stock-pill" style="text-decoration:none;">삼성전자</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A000660" target="_blank" class="stock-pill" style="text-decoration:none;">SK하이닉스</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A006400" target="_blank" class="stock-pill" style="text-decoration:none;">삼성SDI</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A066570" target="_blank" class="stock-pill" style="text-decoration:none;">LG전자</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A000990" target="_blank" class="stock-pill" style="text-decoration:none;">DB하이텍</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A042700" target="_blank" class="stock-pill" style="text-decoration:none;">한미반도체</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 반도체/메모리 -->
+<div class="slide" data-label="반도체/메모">
+  <div class="slide-fill">
+    <div class="sec-header">
+      <div>
+        <div class="stag blue">&#128196; 반도체/메모리</div>
+        <div class="stitle">"美법무, 엔비디아에 소환장…메가스피드·슈퍼마이크로 참고인"</div>
+      </div>
+    </div>
+    <div class="news-card news-single flex1">
+      <div class="news-headline">"美법무, 엔비디아에 소환장…메가스피드·슈퍼마이크로 참고인"</div>
+      <a href="https://www.newsis.com/view/NISX20261203_0003893397" target="_blank" class="news-url">newsis.com</a>
+      <div class="news-body">
+          <p>■ 법무장관 "<b>여러 수사 중…<b>엔비디아</b> 수사 아냐</b>" "<b>엔비디아, 모범 기업…사건과 무관하단 뜻은 아냐</b>" 미국 법무부가 첨단 인공지능(AI) 반도체의 대중 밀수 의혹을 조사하면서 최근 <b>엔비디아</b>에 소환장을 보냈다고 폭스뉴스, ABC뉴스 등이 보도했음.</p>
+          <p>■ 다만 <b>엔비디아</b>는 수사 대상이 아닌 참고인(witness) 신분으로 전해졌음.</p>
+          <p>■ 토드 블랜치 미국 법무장관은 2일(현지 시간) 폭스뉴스 인터뷰에서 "<b>반도체 칩 불법 판매와 관련한 여러 건의 수사를 진행 중</b>"이라며 "<b>여기에 <b>엔비디아</b>에 대한 수사는 포함되지 않는다</b>"고 말했음.</p>
+          <p>■ 블랜치 장관은 "<b>엔비디아는 대기업이고 모범적인 기업 시민</b>"이라며 "<b>그렇다고 해서 이 기업이 일부 사건과 무관하다는 뜻은 아니다</b>"라고 덧붙였음.</p>
+          <p>■ 그는 <b>엔비디아</b>에 소환장이 발부됐는지 명확히 확인하지 않았음.</p>
+      </div>
+      <div class="news-stocks">
+        <span class="stocks-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('show');">관련주 <span class="arrow">&#9654;</span></span>
+        <div class="stocks-list">
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A005930" target="_blank" class="stock-pill" style="text-decoration:none;">삼성전자</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A000660" target="_blank" class="stock-pill" style="text-decoration:none;">SK하이닉스</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A006400" target="_blank" class="stock-pill" style="text-decoration:none;">삼성SDI</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A066570" target="_blank" class="stock-pill" style="text-decoration:none;">LG전자</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A000990" target="_blank" class="stock-pill" style="text-decoration:none;">DB하이텍</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A042700" target="_blank" class="stock-pill" style="text-decoration:none;">한미반도체</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 반도체/메모리 -->
+<div class="slide" data-label="반도체/메모">
+  <div class="slide-fill">
+    <div class="sec-header">
+      <div>
+        <div class="stag blue">&#128196; 반도체/메모리</div>
+        <div class="stitle">"美 데이터센터 전력난 풀리나"…삼전닉스 수혜 기대</div>
+      </div>
+    </div>
+    <div class="news-card news-single flex1">
+      <div class="news-headline">"美 데이터센터 전력난 풀리나"…삼전닉스 수혜 기대</div>
+      <a href="https://www.hankyung.com/article/2026120360446" target="_blank" class="news-url">hankyung.com</a>
+      <div class="news-body">
+          <p>■ KB증권은 3일 미국의 에너지 인프라 인허가 개혁 법안(BAAJA) 하원 통과에 대해 "<b>향후 AI 전력 인프라 공급 병목 해소의 출발점이 될 것으로 예상된다</b>"며 <b>삼성전자</b>와 <b>SK하이닉스</b>의 <b>실적 개선</b>에 긍정적으로 작용할 것으로 전망했음.</p>
+          <p>■ 김동원 KB증권 연구원은 "<b>법안의 핵심은 발전소와 송전망 등 에너지 인프라의 인허가 절차를 간소화해 AI <b>데이터센터</b> 사업 추진의 불확실성을 줄이는 것</b>"이라고 설명했음.</p>
+          <p>■ 미국 하원은 지난 1일(현지시간) 찬성 249표, 반대 176표로 해당 법안을 가결했음.</p>
+          <p>■ 앞서 상원을 통과한 이 법안은 도널드 트럼프 대통령의 서명만 남겨두고 있어 연내 입법이 마무리될 전망임.</p>
+          <p>■ 서버용 메모리 반도체 수요도 예상을 웃돌고 있다는 분석임.</p>
+      </div>
+      <div class="news-stocks">
+        <span class="stocks-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('show');">관련주 <span class="arrow">&#9654;</span></span>
+        <div class="stocks-list">
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A005930" target="_blank" class="stock-pill" style="text-decoration:none;">삼성전자</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A000660" target="_blank" class="stock-pill" style="text-decoration:none;">SK하이닉스</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A006400" target="_blank" class="stock-pill" style="text-decoration:none;">삼성SDI</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A066570" target="_blank" class="stock-pill" style="text-decoration:none;">LG전자</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A000990" target="_blank" class="stock-pill" style="text-decoration:none;">DB하이텍</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A042700" target="_blank" class="stock-pill" style="text-decoration:none;">한미반도체</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 반도체/소재 -->
+<div class="slide" data-label="반도체/소재">
+  <div class="slide-fill">
+    <div class="sec-header">
+      <div>
+        <div class="stag blue">&#128196; 반도체/소재</div>
+        <div class="stitle">삼성전기, 中 톈진공장 MLCC 생산라인 증설…美 '관세 리스크' 정면 돌파</div>
+      </div>
+    </div>
+    <div class="news-card news-single flex1">
+      <div class="news-headline">삼성전기, 中 톈진공장 MLCC 생산라인 증설…美 '관세 리스크' 정면 돌파</div>
+      <a href="https://www.asiatoday.co.kr/kn/view.php?key=20261202010000953" target="_blank" class="news-url">asiatoday.co.kr</a>
+      <div class="news-body">
+          <p>■ 내부 공간 활용해 증설…생산력 <span class="highlight">20%</span> 향상 전망 전장용 핵심 거점이지만 AI 서버용 MLCC 대응 美 고강도 관세정책에도 공급난 해소 판단한듯 국내 부산·필리핀 공장서도 생산 능력 확대 중 삼성전기가 전장용 적층세라믹커패시터(MLCC)의 핵심 거점인 중국 톈진공장의 생산라인을 확충하고 있는 것으로 확인됐음.</p>
+          <p>■ 인공지능(AI) 호황에 따른 AI 서버용 MLCC의 <b>공급 부족</b> 사태로 톈진공장의 생산능력 <span class="highlight">20%</span> 정도를 확대 중인 것으로 알려졌음.</p>
+          <p>■ 미국의 대중국 통상정책이라는 변수에도 국내 부산은 물론 필리핀은 물론 중국 톈진공장까지 생산력을 늘리는 것임.</p>
+          <p>■ <b>엔비디아</b>와 반도체 기판에 이어 MLCC로 <b>협력</b>을 확대하기로 한 만큼 MLCC 시장에서의 입지를 강화하기 위한 전략이라는 해석이 나온음.</p>
+          <p>■ 2일 업계에 따르면 삼성전기는 최근 중국 톈진공장 내부 공간을 활용해 MLCC 생산라인을 증설하고 있음.</p>
+      </div>
+      <div class="news-stocks">
+        <span class="stocks-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('show');">관련주 <span class="arrow">&#9654;</span></span>
+        <div class="stocks-list">
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A009150" target="_blank" class="stock-pill" style="text-decoration:none;">삼성전기</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A001820" target="_blank" class="stock-pill" style="text-decoration:none;">삼화콘덴서</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A052710" target="_blank" class="stock-pill" style="text-decoration:none;">아모텍</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A078600" target="_blank" class="stock-pill" style="text-decoration:none;">대주전자재료</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A005070" target="_blank" class="stock-pill" style="text-decoration:none;">코스모신소재</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 건설 -->
+<div class="slide" data-label="건설">
+  <div class="slide-fill">
+    <div class="sec-header">
+      <div>
+        <div class="stag blue">&#128196; 건설</div>
+        <div class="stitle">배 만드는 삼성중공업, 삼성전자發 매출 1년 새 55배나 급증한 까닭은</div>
+      </div>
+    </div>
+    <div class="news-card news-single flex1">
+      <div class="news-headline">배 만드는 삼성중공업, 삼성전자發 매출 1년 새 55배나 급증한 까닭은</div>
+      <a href="https://www.sisajournal-e.com/news/articleView.html?idxno=425477" target="_blank" class="news-url">sisajournal-e.com</a>
+      <div class="news-body">
+          <p>■ 삼성중공업이 조선업 호황에 이어 <b>삼성전자</b>의 반도체 설비<b>투자 확대</b>에 따른 <b>수혜</b>를 누리고 있음.</p>
+          <p>■ 선박 건조를 주력으로 하는 삼성중공업의 사업구조에서 상대적으로 비중이 작았던 토건사업도 외형 성장에 기여하는 모습임.</p>
+          <p>■ 2일 삼성중공업이 지난달 말 공시한 대규모기업집단현황공시에 따르면, 삼성중공업의 올해 3분기 <b>삼성전자</b> 대상 건설공사 매출은 3655억500만원으로 집계됐음.</p>
+          <p>■ 지난해 같은 기간 66억5500만원과 비교하면 약 55배 <b>급증</b>한 규모음.</p>
+          <p>■ 두 계열사를 대상으로 한 공시상 건설공사 매출을 합산하면 3774억원으로 지난해 같은기간의 약 30배에 달함.</p>
+      </div>
+      <div class="news-stocks">
+        <span class="stocks-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('show');">관련주 <span class="arrow">&#9654;</span></span>
+        <div class="stocks-list">
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A010140" target="_blank" class="stock-pill" style="text-decoration:none;">삼성중공업</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A000720" target="_blank" class="stock-pill" style="text-decoration:none;">현대건설</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A047040" target="_blank" class="stock-pill" style="text-decoration:none;">대우건설</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A006360" target="_blank" class="stock-pill" style="text-decoration:none;">GS건설</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A028260" target="_blank" class="stock-pill" style="text-decoration:none;">삼성물산</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 화장품 -->
+<div class="slide" data-label="화장품">
+  <div class="slide-fill">
+    <div class="sec-header">
+      <div>
+        <div class="stag blue">&#128196; 화장품</div>
+        <div class="stitle">한국콜마, 계열사 설비까지 동원해 국내 설비 증설…해외 가동률은 주춤</div>
+      </div>
+    </div>
+    <div class="news-card news-single flex1">
+      <div class="news-headline">한국콜마, 계열사 설비까지 동원해 국내 설비 증설…해외 가동률은 주춤</div>
+      <a href="https://www.ceoscoredaily.com/page/view/2026120214120467048" target="_blank" class="news-url">ceoscoredaily.com</a>
+      <div class="news-body">
+          <p>■ 화장품 ODM(제조업자개발생산) 기업인 한국콜마가 생산공장 증설에 나섰음.</p>
+          <p>■ 다만 미국 내 신공장 완공으로 생산가능수량이 증가하고 고객사의 주문 조정이 겹치면서, 해외 법인의 생산시설 가동률은 <b>하락세</b>를 기록했음.</p>
+          <p>■ 3일 한국콜마에 따르면 해당 기업은 세종공장 인근 콜마비엔에이치 공장 건물을 활용해 기초화장품과 선케어 생산라인을 긴급 증설하고 있음.</p>
+          <p>■ 콜마비엔에이치 공장은 지난 2024년 한국콜마가 <b>인수</b>했으며, 내년 3~4월 가동할 예정임.</p>
+          <p>■ 생산라인이 증설될 경우 세종 생산기지의 연간 생산능력(CAPA)은 기존 8억9000만개에서 10억6800만개로 약 <span class="highlight">20%</span> 늘어날 것으로 보임.</p>
+      </div>
+      <div class="news-stocks">
+        <span class="stocks-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('show');">관련주 <span class="arrow">&#9654;</span></span>
+        <div class="stocks-list">
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A161890" target="_blank" class="stock-pill" style="text-decoration:none;">한국콜마</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A377220" target="_blank" class="stock-pill" style="text-decoration:none;">프롬바이오</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A388610" target="_blank" class="stock-pill" style="text-decoration:none;">지에프씨생명과학</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A250030" target="_blank" class="stock-pill" style="text-decoration:none;">진코스텍</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A278470" target="_blank" class="stock-pill" style="text-decoration:none;">에이피알</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 클라우드 컴퓨팅 -->
+<div class="slide" data-label="클라우드 컴">
+  <div class="slide-fill">
+    <div class="sec-header">
+      <div>
+        <div class="stag blue">&#128196; 클라우드 컴퓨팅</div>
+        <div class="stitle">스노우플레이크, 실적 가이던스 상향에 시간 외서 8% 상승</div>
+      </div>
+    </div>
+    <div class="news-card news-single flex1">
+      <div class="news-headline">스노우플레이크, 실적 가이던스 상향에 시간 외서 8% 상승</div>
+      <a href="https://news.einfomax.co.kr/news/articleView.html?idxno=4447757" target="_blank" class="news-url">news.einfomax.co.kr</a>
+      <div class="news-body">
+          <p>■ (서울=연합인포맥스) 이장원 선임기자 = 미국 클라우드 기반 데이터 분석 소프트웨어 기업 스노우플레이크(NYS:SNOW)가 시장 예상치를 웃도는 3분기 매출과 강력한 연간 실적 전망치를 내놓으면서 시간 외 거래에서 주가가 <span class="highlight">8%</span> <b>급등</b>했음.</p>
+          <p>■ 2일(미국 현지 시각) CNBC에 따르면, 스노우플레이크는 3분기(8~10월) 매출이 전년 동기 대비 <span class="highlight">43%</span> <b>급증</b>한 17억4천만 달러(약 2조3천<b>98억</b> 원)를 기록했다고 발표했음.</p>
+          <p>■ 이는 금융정보업체 LSEG가 집계한 시장 예상치 16억5천만 달러를 상회하는 수준으로 직전 분기 매출 증가율 <span class="highlight">37%</span>보다도 성장세가 가팔라졌음.</p>
+          <p>■ 다만, 주식보상비용 등을 제외한 조정 주당순이익(EPS)은 57센트로 시장 전망치(60센트)를 소폭 밑돌았음.</p>
+          <p>■ 순손실은 2억2천<b>880만</b> 달러(주당 65센트)로 전년 동기의 순손실 2억9천<b>400만</b> 달러(주당 87센트)에서 적자 폭을 줄였음.</p>
+      </div>
+      <div class="news-stocks">
+        <span class="stocks-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('show');">관련주 <span class="arrow">&#9654;</span></span>
+        <div class="stocks-list">
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A018260" target="_blank" class="stock-pill" style="text-decoration:none;">삼성에스디에스</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A030200" target="_blank" class="stock-pill" style="text-decoration:none;">KT</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A035420" target="_blank" class="stock-pill" style="text-decoration:none;">NAVER</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A064400" target="_blank" class="stock-pill" style="text-decoration:none;">LG씨엔에스</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A0158S0" target="_blank" class="stock-pill" style="text-decoration:none;">엘리스</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </div>
+
+  <div class="bottom-bar">
+    <div class="slide-counter"><span id="cur">1</span> / <span id="tot">10</span></div>
+    <div class="slide-dots" id="dots"></div>
+    <div class="nav-buttons">
+      <button class="auto-btn" id="autoBtn" onclick="toggleAuto()">&#9654; Auto 10s</button>
+      <button class="nav-btn" onclick="go(current-1)">&#9664;</button>
+      <button class="nav-btn" onclick="go(current+1)">&#9654;</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let current=0,autoId=null;
+const w=document.getElementById('slidesWrapper'),
+      slides=w.children,
+      total=slides.length,
+      pb=document.getElementById('progressBar'),
+      dc=document.getElementById('dots');
+
+document.getElementById('tot').textContent=total;
+
+for(let i=0;i<total;i++){
+  const label=slides[i].getAttribute('data-label')||('S'+(i+1));
+  const d=document.createElement('div');
+  d.className='dot-item'+(i===0?' active':'');
+  d.innerHTML=`<div class="dot-bar"></div><div class="dot-label">${label}</div>`;
+  d.onclick=()=>go(i);
+  dc.appendChild(d);
+}
+
+function go(i){
+  if(i<0)i=total-1;if(i>=total)i=0;
+  current=i;
+  w.style.transform=`translateX(-${current*100}vw)`;
+  document.getElementById('cur').textContent=current+1;
+  pb.style.width=`${((current+1)/total)*100}%`;
+  document.querySelectorAll('.dot-item').forEach((d,j)=>d.classList.toggle('active',j===current));
+}
+
+function toggleAuto(){
+  const b=document.getElementById('autoBtn');
+  if(autoId){clearInterval(autoId);autoId=null;b.classList.remove('on');b.innerHTML='&#9654; Auto 10s';}
+  else{autoId=setInterval(()=>go(current+1),10000);b.classList.add('on');b.innerHTML='&#9724; Stop';}
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(current+1);}
+  if(e.key==='ArrowLeft'){e.preventDefault();go(current-1);}
+});
+
+go(0);
+</script>
+
+</body>
+</html>
