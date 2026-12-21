@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>한국시장 모닝브리프 2026.12.22</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --bg:#eef1f6;--white:#ffffff;--card:#ffffff;
+  --text:#111827;--text2:#374151;--text3:#6b7280;
+  --up:#059669;--up-bg:#d1fae5;--up-border:#6ee7b7;
+  --down:#dc2626;--down-bg:#fee2e2;--down-border:#fca5a5;
+  --blue:#2563eb;--blue-bg:#dbeafe;
+  --purple:#7c3aed;--purple-bg:#ede9fe;
+  --gold:#d97706;--gold-bg:#fef3c7;
+  --cyan:#0891b2;--cyan-bg:#cffafe;
+  --pink:#db2777;--pink-bg:#fce7f3;
+  --border:#d1d5db;--shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+
+html,body{height:100%;overflow:hidden;font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);}
+
+.update-badge{position:fixed;top:16px;right:20px;z-index:200;font-size:12px;color:#fbbf24;background:#1e3a8a;padding:5px 14px;border-radius:8px;font-weight:600;pointer-events:none;border:1px solid rgba(251,191,36,0.5);}
+
+.carousel{width:100%;height:100vh;}
+.slides-wrapper{display:flex;height:calc(100vh - 90px);transition:transform 0.5s cubic-bezier(0.4,0,0.2,1);}
+.slide{min-width:100vw;height:100%;padding:28px 48px;overflow-y:auto;display:flex;flex-direction:column;}
+.slide-fill{flex:1;display:flex;flex-direction:column;}
+
+.bottom-bar{position:fixed;bottom:0;left:0;right:0;height:90px;background:var(--white);border-top:2px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;z-index:100;}
+.progress-bar{position:fixed;bottom:90px;left:0;height:4px;background:linear-gradient(90deg,var(--blue),var(--purple));transition:width 0.5s;z-index:101;}
+.slide-counter{font-size:15px;color:var(--text3);font-weight:600;min-width:70px;}
+.slide-counter span{color:var(--text);font-weight:800;font-size:20px;}
+.slide-dots{display:flex;gap:3px;flex:1;justify-content:center;flex-wrap:nowrap;max-width:1100px;overflow:hidden;}
+.dot-item{display:flex;flex-direction:column;align-items:center;cursor:pointer;padding:6px 4px;border-radius:6px;transition:all 0.2s;min-width:60px;}
+.dot-item:hover{background:var(--blue-bg);}
+.dot-bar{width:40px;height:4px;border-radius:2px;background:#d1d5db;transition:all 0.3s;margin-bottom:6px;}
+.dot-item.active .dot-bar{background:var(--blue);width:56px;}
+.dot-label{font-size:11px;color:var(--text3);font-weight:600;white-space:nowrap;}
+.dot-item.active .dot-label{color:var(--blue);font-weight:800;}
+.nav-buttons{display:flex;gap:8px;align-items:center;min-width:180px;justify-content:flex-end;}
+.nav-btn{width:44px;height:44px;border-radius:10px;border:2px solid var(--border);background:var(--white);color:var(--text);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;font-weight:700;}
+.nav-btn:hover{background:var(--blue-bg);border-color:var(--blue);}
+.auto-btn{padding:8px 16px;border-radius:8px;border:2px solid var(--border);background:var(--white);color:var(--text2);font-size:13px;cursor:pointer;font-family:inherit;font-weight:600;}
+.auto-btn.on{background:var(--blue-bg);border-color:var(--blue);color:var(--blue);}
+
+.stag{font-size:20px;text-transform:uppercase;letter-spacing:3px;font-weight:800;padding:10px 22px;border-radius:8px;display:inline-block;margin-bottom:10px;}
+.stag.blue{background:var(--blue-bg);color:var(--blue);}
+.stag.green{background:var(--up-bg);color:var(--up);}
+.stag.red{background:var(--down-bg);color:var(--down);}
+.stag.purple{background:var(--purple-bg);color:var(--purple);}
+.stag.gold{background:var(--gold-bg);color:var(--gold);}
+.stag.cyan{background:var(--cyan-bg);color:var(--cyan);}
+.stag.pink{background:var(--pink-bg);color:var(--pink);}
+.stitle{font-size:44px;font-weight:900;margin-bottom:20px;line-height:1.2;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow);}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.up{color:var(--up);}.dn{color:var(--down);}.fw8{font-weight:800;}.flex1{flex:1;}
+
+/* Title slide */
+.title-slide{background:linear-gradient(135deg,#e0e7ff 0%,#f3e8ff 40%,#d1fae5 100%);padding:20px 48px 20px;gap:14px;overflow:hidden;}
+.title-row{display:grid;grid-template-columns:2.6fr 0.6fr;gap:16px;flex:1;min-height:0;overflow:hidden;}
+
+.hero-card{background:var(--white);border-radius:18px;box-shadow:0 6px 20px rgba(30,58,138,0.08);padding:16px 40px;display:flex;align-items:center;justify-content:center;gap:28px;border:1px solid rgba(255,255,255,0.8);text-align:center;flex-shrink:0;height:106px;}
+.hero-date-chip{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:8px 20px;border-radius:16px;font-size:20px;font-weight:700;flex-shrink:0;}
+.hero-title{font-size:52px;font-weight:900;letter-spacing:-2px;color:var(--text);line-height:1;}
+.hero-sub{font-size:22px;color:var(--text3);font-weight:500;flex-shrink:0;}
+
+.sum-list{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;flex:1;min-height:0;align-content:start;overflow-y:auto;}
+.sum-row{display:flex;flex-direction:column;gap:8px;padding:14px 18px;border-radius:14px;background:var(--white);border:1px solid var(--border);cursor:pointer;transition:all 0.15s;font-family:inherit;text-align:left;width:100%;}
+.sum-row:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 4px 12px rgba(30,58,138,0.12);}
+.sum-tag{font-size:26px;font-weight:900;padding:8px 18px;border-radius:16px;white-space:nowrap;align-self:flex-start;}
+.sum-tag.gd{background:var(--gold-bg);color:var(--gold);}
+.sum-tag.up{background:var(--up-bg);color:var(--up);}
+.sum-tag.pu{background:var(--purple-bg);color:var(--purple);}
+.sum-tag.pk{background:var(--pink-bg);color:var(--pink);}
+.sum-tag.bl{background:var(--blue-bg);color:var(--blue);}
+.sum-tag.cy{background:var(--cyan-bg);color:var(--cyan);}
+.sum-tag.dn{background:var(--down-bg);color:var(--down);}
+.sum-desc{font-size:24px;color:var(--text);line-height:1.4;font-weight:700;word-break:keep-all;}
+
+.tcard{background:var(--white);border-radius:20px;box-shadow:0 8px 28px rgba(30,58,138,0.10);padding:22px 28px;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,0.8);}
+.tcard.flex-main{flex:1;min-height:0;}
+.tcard-header{display:flex;align-items:center;gap:12px;margin-bottom:14px;padding-bottom:12px;border-bottom:2px dashed var(--border);}
+.tcard-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.tcard-icon.picks{background:linear-gradient(135deg,#fef3c7,#fbbf24);}
+.tcard-icon.sector{background:linear-gradient(135deg,#dbeafe,#7c3aed);color:#fff;}
+.tcard-title{font-size:28px;font-weight:900;color:var(--text);}.tcard-title br{display:block;}
+.tcard-sub{font-size:15px;color:var(--text3);font-weight:600;margin-top:3px;}
+
+.picks-grid{display:flex;flex-direction:column;gap:7px;flex:1;}
+.pick-pill{background:linear-gradient(135deg,#ffffff,#f1f5f9);border:2px solid #bfdbfe;border-radius:10px;padding:8px 14px;box-shadow:0 2px 6px rgba(0,0,0,0.04);font-size:17px;font-weight:800;color:var(--text);display:flex;align-items:center;justify-content:center;transition:all 0.15s;text-align:center;}
+.pick-pill:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 4px 12px rgba(30,58,138,0.15);}
+
+.opinion-box{border-left:6px solid var(--blue);padding:26px 30px;border-radius:14px;background:var(--white);font-size:20px;color:var(--text);line-height:1.85;font-weight:500;box-shadow:var(--shadow);}
+.opinion-box p{margin-bottom:10px;}.opinion-box p:last-child{margin-bottom:0;}
+.highlight{background:linear-gradient(180deg,transparent 60%,#fde68a 60%);font-weight:700;}
+.news-body b,.opinion-box b,.sector-analysis b{background:linear-gradient(180deg,transparent 60%,#fde68a 60%);font-weight:700;}
+
+.kwsum-row{display:flex;align-items:flex-start;gap:14px;padding:12px 18px;background:var(--white);border:1px solid var(--border);border-radius:10px;margin-bottom:6px;}
+.kwsum-tag{font-size:13px;font-weight:800;padding:5px 12px;border-radius:16px;white-space:nowrap;flex-shrink:0;min-width:110px;text-align:center;}
+.kwsum-desc{font-size:17px;color:var(--text2);line-height:1.55;font-weight:500;flex:1;}
+
+/* Market indicators bar */
+.mkt-bar{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap;}
+.mkt-item{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:12px 16px;flex:1;min-width:120px;text-align:center;box-shadow:var(--shadow);}
+.mkt-label{font-size:12px;color:var(--text3);font-weight:700;margin-bottom:4px;}
+.mkt-val{font-size:20px;font-weight:900;letter-spacing:-0.5px;}
+.mkt-chg{font-size:13px;font-weight:700;margin-top:2px;}
+.op-sections{display:flex;flex-direction:column;gap:12px;flex:1;}
+.op-block{background:var(--white);border-radius:14px;padding:14px 20px;box-shadow:var(--shadow);border-left:5px solid var(--blue);}
+.op-block.positive{border-left-color:var(--up);padding:12px 18px;}
+.op-block.risk{border-left-color:var(--down);padding:12px 18px;}
+.op-block.summary{border-left-color:var(--purple);background:linear-gradient(135deg,#faf5ff,#f5f3ff);}
+.op-block-title{font-size:22px;font-weight:900;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.op-block p{font-size:20px;color:var(--text);line-height:1.75;font-weight:500;margin-bottom:6px;}
+.op-block p:last-child{margin-bottom:0;}
+.op-sectors{display:flex;flex-wrap:wrap;gap:12px;}
+.op-sector-pill{padding:12px 24px;border-radius:20px;font-size:24px;font-weight:800;}
+
+.news-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:26px 30px;box-shadow:var(--shadow);display:flex;flex-direction:column;}
+.news-headline{font-size:34px;font-weight:800;color:var(--text);line-height:1.35;margin-bottom:14px;}
+.news-url{font-size:13px;color:var(--blue);text-decoration:none;word-break:break-all;margin-bottom:14px;display:inline-block;font-weight:500;opacity:0.85;}
+.news-url:hover{text-decoration:underline;opacity:1;}
+.news-body{font-size:24px;color:var(--text2);line-height:1.8;font-weight:400;flex:1;margin-bottom:18px;}
+.news-body p{margin-bottom:10px;}.news-body p:last-child{margin-bottom:0;}
+.news-stocks{border-top:1px dashed var(--border);padding-top:12px;}
+.stocks-toggle{
+  display:inline-flex;align-items:center;gap:8px;cursor:pointer;
+  background:var(--pink-bg);color:var(--pink);padding:10px 22px;border-radius:20px;
+  font-size:17px;font-weight:800;border:2px solid var(--pink);transition:all 0.2s;
+  user-select:none;
+}
+.stocks-toggle:hover{background:var(--pink);color:#fff;}
+.stocks-toggle .arrow{transition:transform 0.3s;display:inline-block;}
+.stocks-toggle.open .arrow{transform:rotate(90deg);}
+.stocks-list{display:none;flex-wrap:wrap;gap:9px;margin-top:10px;}
+.stocks-list.show{display:flex;}
+.stock-pill{background:var(--pink-bg);color:var(--pink);padding:8px 18px;border-radius:18px;font-size:17px;font-weight:800;}
+.stock-pill.up,.stock-pill.dn,.stock-pill.gd,.stock-pill.pu,.stock-pill.cy,.stock-pill.pk{background:var(--pink-bg);color:var(--pink);}
+.news-single{padding:30px 36px;}
+
+.sec-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.sec-count{font-size:14px;color:var(--text3);font-weight:700;padding:6px 14px;background:var(--bg);border-radius:20px;}
+</style>
+</head>
+<body>
+
+<div class="update-badge">업데이트: 2026-12-22 07:51</div>
+
+<div class="carousel">
+  <div class="progress-bar" id="progressBar"></div>
+  <div class="slides-wrapper" id="slidesWrapper">
+
+
+<!-- S1: Title -->
+<div class="slide title-slide" data-label="타이틀">
+  <div class="hero-card">
+    <div class="hero-date-chip">&#128200; 2026.12.22 (화)</div>
+    <div class="hero-title">한국시장 모닝브리프</div>
+    <div class="hero-sub">Korea Market Morning Brief</div>
+  </div>
+  <div class="title-row">
+    <div class="tcard flex-main">
+      <div class="tcard-header">
+        <div class="tcard-icon sector">&#128204;</div>
+        <div>
+          <div class="tcard-title">핵심 키워드 및 이슈</div>
+          <div class="tcard-sub">섹터를 클릭하면 해당 페이지로 이동합니다</div>
+        </div>
+      </div>
+      <div class="sum-list">
+        <button class="sum-row" onclick="go(2)"><span class="sum-tag bl">반도체/메모리</span><span class="sum-desc">"반도체의 질주"…삼성전자, 내년 메모리 시장서 선두 잡을까</span></button>
+        <button class="sum-row" onclick="go(3)"><span class="sum-tag bl">반도체/기판</span><span class="sum-desc">IBK투證 "삼성전기, 내년 영업이익 5조 시대 전망"</span></button>
+        <button class="sum-row" onclick="go(4)"><span class="sum-tag bl">반도체/장비</span><span class="sum-desc">美의회, 반도체 中수출통제 강화법안 처리…동맹국도 규제</span></button>
+        <button class="sum-row" onclick="go(5)"><span class="sum-tag bl">카메라모듈/부품</span><span class="sum-desc">로봇 손바닥에도 카메라… LG이노텍·소니·옴니비전 '로봇 눈' 경쟁 본격화</span></button>
+        <button class="sum-row" onclick="go(6)"><span class="sum-tag bl">미용기기</span><span class="sum-desc">클래시스 볼뉴머, 해외 유명 인사 SNS 잇단 등장… 기술력·임상 근거도 부각</span></button>
+        <button class="sum-row" onclick="go(7)"><span class="sum-tag bl">비철금속</span><span class="sum-desc">알루미늄 공급 불안 커지나…알루미늄 수요 확대에 소재주 관심</span></button>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-header">
+        <div class="tcard-icon picks">&#11088;</div>
+        <div>
+          <div class="tcard-title">오늘의 이슈<br>TOP PICKs</div>
+          <div class="tcard-sub">핵심 종목 8선</div>
+        </div>
+      </div>
+      <div class="picks-grid">
+        <div class="pick-pill"><a href="https://www.tradingview.com/chart/?symbol=KRX%3A005930" target="_blank" style="color:inherit;text-decoration:none;">삼성전자</a></div>
+        <div class="pick-pill"><a href="https://www.tradingview.com/chart/?symbol=KRX%3A011070" target="_blank" style="color:inherit;text-decoration:none;">LG이노텍</a></div>
+        <div class="pick-pill"><a href="https://www.tradingview.com/chart/?symbol=KRX%3A009150" target="_blank" style="color:inherit;text-decoration:none;">삼성전기</a></div>
+        <div class="pick-pill"><a href="https://www.tradingview.com/chart/?symbol=KRX%3A214150" target="_blank" style="color:inherit;text-decoration:none;">클래시스</a></div>
+        <div class="pick-pill"><a href="https://www.tradingview.com/chart/?symbol=KRX%3A000660" target="_blank" style="color:inherit;text-decoration:none;">SK하이닉스</a></div>
+        <div class="pick-pill"><a href="https://www.tradingview.com/chart/?symbol=KRX%3A010130" target="_blank" style="color:inherit;text-decoration:none;">고려아연</a></div>
+        <div class="pick-pill"><a href="https://www.tradingview.com/chart/?symbol=KRX%3A336570" target="_blank" style="color:inherit;text-decoration:none;">원텍</a></div>
+        <div class="pick-pill"><a href="https://www.tradingview.com/chart/?symbol=KRX%3A214450" target="_blank" style="color:inherit;text-decoration:none;">파마리서치</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- S2: Opinion (structured) -->
+<div class="slide" data-label="의견·키워드">
+  <div class="slide-fill">
+
+    <div class="op-sections">
+      <div class="op-block" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 22px;">
+        <div class="op-block-title" style="margin-bottom:0;font-size:22px;">&#128269; 오늘 주목할 섹터</div>
+          <span class="op-sector-pill" style="background:var(--blue-bg);color:var(--blue);">반도체/메모리</span>
+          <span class="op-sector-pill" style="background:var(--blue-bg);color:var(--blue);">반도체/기판</span>
+          <span class="op-sector-pill" style="background:var(--blue-bg);color:var(--blue);">반도체/장비</span>
+          <span class="op-sector-pill" style="background:var(--blue-bg);color:var(--blue);">카메라모듈/부품</span>
+          <span class="op-sector-pill" style="background:var(--blue-bg);color:var(--blue);">미용기기</span>
+          <span class="op-sector-pill" style="background:var(--blue-bg);color:var(--blue);">비철금속</span>
+      </div>
+      <div class="op-block">
+        <div class="op-block-title" style="font-size:22px;">&#128202; 마켓 포인트</div>
+        <p>■ 전일 미국 증시는 <b>마이크로소프트</b>(<span class="highlight">+1.46%</span>)와 <b>애플</b>(<span class="highlight">+1.26%</span>)을 필두로 빅테크가 시장을 견인하며 3대 지수 모두 상승 마감했음.</p>
+        <p>■ 🔵 반도체/메모리 섹터: <b>삼성전자</b>가 카운터포인트리서치 기준 올해 D램 점유율 <span class="highlight">38%</span>로 1년 만에 1위를 탈환할 전망이 나왔음.</p>
+        <p>■ 내년 <b>HBM</b> 주도권 확보가 핵심 과제로 부상하면서 <b>삼성전자</b> 중심의 메모리 생태계 전반, 특히 패키지 기판 수요가 연동되는 삼성전기에도 긍정적 영향이 예상됨.</p>
+        <p>■ 다만 미국 의회에서 대중 반도체 수출통제 강화 법안이 하원에서 만장일치 가결됐음에 따라 중국 매출 비중이 높은 장비·소재주는 단기 불확실성 구간에 진입할 수 있음.</p>
+        <p>■ 🤖 카메라모듈/로봇 섹터: LG이노텍이 1월 6일 개막하는 CES 2027에서 로봇 손바닥용 초소형 카메라를 세계 최초 공개할 예정으로, 현재 타이밍이 프리CES <b>모멘텀</b>이 형성되는 구간임.</p>
+        <p>■ 소니·옴니비전 등 글로벌 경쟁사도 로봇 이미지센서 시장에 뛰어드는 가운데 LG이노텍이 선제적 기술 공개로 차별화 포인트를 선점하려는 전략임.</p>
+        <p>■ 미국 빅테크의 AI·로봇 투자 <b>모멘텀</b>이 살아있는 현 환경은 국내 로봇 부품 공급망에 긍정적 배경이 됨.</p>
+        <p>■ 💄 미용기기 섹터: 클래시스의 볼뉴머(미국명 에버레스)가 세레나 윌리엄스, 바네사 허진스 등 글로벌 셀러브리티 SNS에 연이어 노출되며 미국 프리미엄 의료미용 시장에서 브랜드 인지도를 가파르게 확대하고 있음.</p>
+        <p>■ 단순 연예인 협찬이 아닌 <b>임상</b> 근거 기반 의료기기 포지셔닝이 강화되면서 고마진 B2B 클리닉 채널 확대로 이어질 가능성이 높음.</p>
+        <p>■ 미국 소비 경기가 비교적 견조한 상황에서 고가 의료미용기기 수요는 지속될 것으로 예상됨.</p>
+        <p>■ 전반적으로 연말 빅테크 <b>모멘텀</b>과 CES 2027 프리뷰 효과가 맞물리는 구간으로, 반도체·로봇·미용기기 중심의 선별적 공격 전략이 유효한 장세로 판단됨.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;">
+        <div class="op-block positive" style="flex:1;">
+          <div class="op-block-title" style="color:var(--up);font-size:22px;">&#9989; 긍정 포인트</div>
+        <p>■ <b>마이크로소프트</b>·<b>애플</b>의 <b>강세</b>는 국내 IT 부품 공급망 종목(LG이노텍, 삼성전기)에 긍정적 심리를 연결하는 고리로 작용할 전망임.</p>
+        <p>■ <b>삼성전자</b>가 D램 시장 점유율 1위를 1년 만에 탈환하며 국내 메모리 반도체 생태계 전반의 투자심리 회복에 기여할 것으로 예상됨.</p>
+        <p>■ LG이노텍의 로봇 손바닥 카메라 CES 2027 공개 계획이 알려지면서 카메라모듈·로봇 부품 관련주에 프리CES <b>모멘텀</b>이 형성될 전망임.</p>
+        <p>■ 클래시스 볼뉴머의 글로벌 셀러브리티 노출 가속화로 해외 B2B 클리닉 채널 확대 및 판매단가 유지에 유리한 환경이 조성됐음.</p>
+        </div>
+        <div class="op-block risk" style="flex:1;">
+          <div class="op-block-title" style="color:var(--down);font-size:22px;">&#9888;&#65039; 리스크 포인트</div>
+        <p>■ 미국 의회가 동맹국 적용 조항까지 포함한 대중 반도체 수출통제 강화 법안을 가결함에 따라 중국 비중이 높은 국내 <b>반도체 장비</b>주(피에스케이홀딩스, 테스 등)에 수출 제한 리스크가 현실화될 수 있음.</p>
+        <p>■ 미국 10년물 국채금리가 <span class="highlight">5%</span> 선을 <b>돌파</b>한 고금리 장기화 구도는 성장주 밸류에이션에 지속적인 부담으로 작용하며 반도체·바이오 등 고 PER 종목의 상승 탄력을 제한할 수 있음.</p>
+        <p>■ 알루미늄 소재주는 EV·ESS 수요 확대라는 중장기 긍정 요인에도 불구하고 내년 공급 증가 전망이 동시에 제기되면서 단기 가격 방향성 불확실성이 주가 <b>모멘텀</b>을 약화시킬 수 있음.</p>
+        </div>
+      </div>
+      <div class="op-block summary">
+        <div class="op-block-title" style="color:var(--purple);font-size:22px;">&#128172; 종합 의견</div>
+        <p>■ 오늘장은 <b>반도체/메모리·반도체/기판·반도체/장비·카메라모듈/부품</b> 섹터에 집중할 필요가 있음.</p>
+        <p>■ 에너지 관련 변동성도 주시하며 <span class="highlight">섹터별 차별화된 접근</span>이 핵심임.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- 반도체/메모리 -->
+<div class="slide" data-label="반도체/메모">
+  <div class="slide-fill">
+    <div class="sec-header">
+      <div>
+        <div class="stag blue">&#128196; 반도체/메모리</div>
+        <div class="stitle">"반도체의 질주"…삼성전자, 내년 메모리 시장서 선두 잡을까</div>
+      </div>
+    </div>
+    <div class="news-card news-single flex1">
+      <div class="news-headline">"반도체의 질주"…삼성전자, 내년 메모리 시장서 선두 잡을까</div>
+      <a href="https://www.goodkyung.com/news/articleView.html?idxno=294697" target="_blank" class="news-url">goodkyung.com</a>
+      <div class="news-body">
+          <p>■ <b>삼성전자</b>가 올해 한 해 동안 반도체 시장에서의 존재감을 키우면서, 성장을 지속해왔음.</p>
+          <p>■ 메모리 반도체 <b>공급 부족</b> 현상이 지속될 것으로 예견되는 상황에서 반도체 질주도 이어질 것으로 전망됨.</p>
+          <p>■ 22일 시장조사업체 카운터포인트리서치에 따르면 올해 D램 매출 점유율에서 <b>삼성전자</b>가 <span class="highlight">38%</span>를 차지하면서 <b>SK하이닉스</b>(<span class="highlight">28%</span>)를 제치고 1년 만에 1위를 다시 차지할 전망임.</p>
+          <p>■ 1년 만에 D램 시장 왕좌를 되찾는 것임.</p>
+          <p>■ ◇메모리 경쟁력, <b>HBM</b> 시장 주도권 확보 집중 <b>삼성전자</b>의 내년 핵심 과제는 인공지능(AI) 반도체 시장에서 메모리 경쟁력 회복과 <b>HBM</b> 시장 주도권 확보 등이 될 전망임.</p>
+      </div>
+      <div class="news-stocks">
+        <span class="stocks-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('show');">관련주 <span class="arrow">&#9654;</span></span>
+        <div class="stocks-list">
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A097800" target="_blank" class="stock-pill" style="text-decoration:none;">윈팩</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A031980" target="_blank" class="stock-pill" style="text-decoration:none;">피에스케이홀딩스</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A086390" target="_blank" class="stock-pill" style="text-decoration:none;">유니테스트</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A153890" target="_blank" class="stock-pill" style="text-decoration:none;">져스텍</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A005930" target="_blank" class="stock-pill" style="text-decoration:none;">삼성전자</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A348210" target="_blank" class="stock-pill" style="text-decoration:none;">넥스틴</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A424980" target="_blank" class="stock-pill" style="text-decoration:none;">마이크로투나노</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A003160" target="_blank" class="stock-pill" style="text-decoration:none;">디아이</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A095340" target="_blank" class="stock-pill" style="text-decoration:none;">ISC</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A307750" target="_blank" class="stock-pill" style="text-decoration:none;">국전</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 반도체/기판 -->
+<div class="slide" data-label="반도체/기판">
+  <div class="slide-fill">
+    <div class="sec-header">
+      <div>
+        <div class="stag blue">&#128196; 반도체/기판</div>
+        <div class="stitle">IBK투證 "삼성전기, 내년 영업이익 5조 시대 전망"</div>
+      </div>
+    </div>
+    <div class="news-card news-single flex1">
+      <div class="news-headline">IBK투證 "삼성전기, 내년 영업이익 5조 시대 전망"</div>
+      <a href="https://www.fnnews.com/news/202612220018070401" target="_blank" class="news-url">fnnews.com</a>
+      <div class="news-body">
+          <p>■ [파이낸셜뉴스]내년에 삼성전기의 영업이익 <b>5조</b> 시대가 열릴 것이라는 분석이 나왔음.</p>
+          <p>■ 22일 IBK투자증권에 따르면 내년 삼성전기 매출액은 올해보다 <span class="highlight">36.8%</span> 증가한 19조6000억원으로 전망됐음.</p>
+          <p>■ 영업이익은 올해보다 2.3배 증가한 5조2000억원으로 삼성전기도 영업이익 <b>5조</b> 시대가 열릴 것이라는 분석임.</p>
+          <p>■ 김운호 IBK투자증권 연구원은 "<b>패키지는 <span class="highlight">52.1%</span>, 컴포넌트는 <span class="highlight">45.4%</span> 증가할 전망</b>"이라면서 "<b>패키지, 컴포넌트 영업이익률이 크게 개선될 것으로 추정되면서 매출액 증가보다 영업이익 증가가 훨씬 클 것</b>"이라고 내다봤음.</p>
+          <p>■ 김 연구원은 "<b>올해 4·4분기 매출액은 직전분기보다 <span class="highlight">3.3%</span> 증가한 3조8873억원으로 전망된다</b>"면서 "물량은 이전 전망과 큰 차이가 없지만 패키지는 직전분기보다 6.</p>
+      </div>
+      <div class="news-stocks">
+        <span class="stocks-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('show');">관련주 <span class="arrow">&#9654;</span></span>
+        <div class="stocks-list">
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A356860" target="_blank" class="stock-pill" style="text-decoration:none;">티엘비</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A011070" target="_blank" class="stock-pill" style="text-decoration:none;">LG이노텍</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A036710" target="_blank" class="stock-pill" style="text-decoration:none;">심텍홀딩스</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A085910" target="_blank" class="stock-pill" style="text-decoration:none;">네오티스</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A420770" target="_blank" class="stock-pill" style="text-decoration:none;">기가비스</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A064290" target="_blank" class="stock-pill" style="text-decoration:none;">인텍플러스</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A009150" target="_blank" class="stock-pill" style="text-decoration:none;">삼성전기</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A323350" target="_blank" class="stock-pill" style="text-decoration:none;">다원넥스뷰</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A077360" target="_blank" class="stock-pill" style="text-decoration:none;">덕산하이메탈</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A007660" target="_blank" class="stock-pill" style="text-decoration:none;">이수페타시스</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 반도체/장비 -->
+<div class="slide" data-label="반도체/장비">
+  <div class="slide-fill">
+    <div class="sec-header">
+      <div>
+        <div class="stag blue">&#128196; 반도체/장비</div>
+        <div class="stitle">美의회, 반도체 中수출통제 강화법안 처리…동맹국도 규제</div>
+      </div>
+    </div>
+    <div class="news-card news-single flex1">
+      <div class="news-headline">美의회, 반도체 中수출통제 강화법안 처리…동맹국도 규제</div>
+      <a href="https://www.newsis.com/view/NISX20261222_0003918446" target="_blank" class="news-url">newsis.com</a>
+      <div class="news-body">
+          <p>■ 상원 만장일치 하루만 하원 가결…트럼프 서명 남아 동맹국도 美수출통제 기준 따르도록 규제…韓도 영향 젠슨 황 스캔들 기점 대중 반도체 수출 의회 통제 강화 [워싱턴=뉴시스] 이윤희 특파원 = 미국 상원에 이어 하원도 21일(현지 시간) 중국의 첨단 인공지능(AI) 반도체 확보를 차단하기 위한 수출통제 강화 패키지 법안을 처리했음.</p>
+          <p>■ 법안에는 사실상 동맹국들의 대중 <b>반도체 장비</b> 수출을 규제하는 내용도 포함돼 시행되면 한국 국내 업체들에도 영향을 미칠 전망임.</p>
+          <p>■ 젠슨 황 <b>엔비디아</b> 최고경영자(CEO) 불륜 스캔들로 촉발된 수출통제 강화 논의의 불똥이 한국에까지 튄 모습임.</p>
+          <p>■ 미 하원은 21일(현지 시간) 오후 본회의에서 반도체 수출통제 패키지 법안인 '수출통제 현대화법(Export Controls Modernization Act·S6088)'을 재석 의원 331명 전원 찬성으로 가결했음.</p>
+      </div>
+      <div class="news-stocks">
+        <span class="stocks-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('show');">관련주 <span class="arrow">&#9654;</span></span>
+        <div class="stocks-list">
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A031980" target="_blank" class="stock-pill" style="text-decoration:none;">피에스케이홀딩스</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A095610" target="_blank" class="stock-pill" style="text-decoration:none;">테스</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A950250" target="_blank" class="stock-pill" style="text-decoration:none;">테라뷰</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A086390" target="_blank" class="stock-pill" style="text-decoration:none;">유니테스트</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A089970" target="_blank" class="stock-pill" style="text-decoration:none;">브이엠</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A227950" target="_blank" class="stock-pill" style="text-decoration:none;">엔투텍</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A319660" target="_blank" class="stock-pill" style="text-decoration:none;">피에스케이</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A321260" target="_blank" class="stock-pill" style="text-decoration:none;">프로이천</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A452160" target="_blank" class="stock-pill" style="text-decoration:none;">제이엔비</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A241790" target="_blank" class="stock-pill" style="text-decoration:none;">티이엠씨씨엔에스</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 카메라모듈/부품 -->
+<div class="slide" data-label="카메라모듈/">
+  <div class="slide-fill">
+    <div class="sec-header">
+      <div>
+        <div class="stag blue">&#128196; 카메라모듈/부품</div>
+        <div class="stitle">로봇 손바닥에도 카메라… LG이노텍·소니·옴니비전 '로봇 눈' 경쟁 본격화</div>
+      </div>
+    </div>
+    <div class="news-card news-single flex1">
+      <div class="news-headline">로봇 손바닥에도 카메라… LG이노텍·소니·옴니비전 '로봇 눈' 경쟁 본격화</div>
+      <a href="https://www.thepublic.kr/news/articleView.html?idxno=332534" target="_blank" class="news-url">thepublic.kr</a>
+      <div class="news-body">
+          <p>■ LG이노텍이 휴머노이드(인간형 로봇) 손바닥에 장착하는 초소형 카메라를 개발한 가운데소니, 옴니비전 등 글로벌 이미지 센서 업체들도 로봇의 사물 인식 성능을 높인 신제품을 내놓으면서 로봇의 '눈'을 둘러싼 경쟁이 치열해지고 있음.</p>
+          <p>■ 21일 전자업계에 따르면 LG이노텍은 내년 1월 6일 미국 라스베이거스에서 개막하는 세계 최대 가전·IT 전시회 'CES 2027'에서 로봇 손바닥용 초소형 카메라를 처음 공개함.</p>
+          <p>■ 손바닥용 카메라는 로봇이 물건을 집거나 정밀한 작업을 할 때 쓰임.</p>
+          <p>■ 머리에 달린 카메라로 물체의 위치를 파악한 뒤 팔을 뻗으면 손바닥에 달린 카메라가 손가락과 물체 사이의 간격을 확인하는 식임.</p>
+          <p>■ LG이노텍은 CES 2027에서 차량용 카메라 기술을 적용한 <b>300만</b> 화소 로봇용 카메라와 로봇 머리에 장착하는 '멀티모달 비전 센서'도 선보임.</p>
+      </div>
+      <div class="news-stocks">
+        <span class="stocks-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('show');">관련주 <span class="arrow">&#9654;</span></span>
+        <div class="stocks-list">
+          <span class="stock-pill">팜텍</span>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A050110" target="_blank" class="stock-pill" style="text-decoration:none;">캠시스</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A009150" target="_blank" class="stock-pill" style="text-decoration:none;">삼성전기</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A290740" target="_blank" class="stock-pill" style="text-decoration:none;">액트로</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A196450" target="_blank" class="stock-pill" style="text-decoration:none;">코아시아씨엠</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A011070" target="_blank" class="stock-pill" style="text-decoration:none;">LG이노텍</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A047310" target="_blank" class="stock-pill" style="text-decoration:none;">파워로직스</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A065130" target="_blank" class="stock-pill" style="text-decoration:none;">탑엔지니어링</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A263600" target="_blank" class="stock-pill" style="text-decoration:none;">덕우전자</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A094170" target="_blank" class="stock-pill" style="text-decoration:none;">동운아나텍</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 미용기기 -->
+<div class="slide" data-label="미용기기">
+  <div class="slide-fill">
+    <div class="sec-header">
+      <div>
+        <div class="stag blue">&#128196; 미용기기</div>
+        <div class="stitle">클래시스 볼뉴머, 해외 유명 인사 SNS 잇단 등장… 기술력·임상 근거도 부각</div>
+      </div>
+    </div>
+    <div class="news-card news-single flex1">
+      <div class="news-headline">클래시스 볼뉴머, 해외 유명 인사 SNS 잇단 등장… 기술력·임상 근거도 부각</div>
+      <a href="https://www.mhns.co.kr/news/articleView.html?idxno=773387" target="_blank" class="news-url">mhns.co.kr</a>
+      <div class="news-body">
+          <p>■ 클래시스의 모노폴라 고주파(RF) 의료미용기기 '볼뉴머'가 해외 유명 인사들이 공개한 피부 관리 콘텐츠에 연이어 등장하고 있음.</p>
+          <p>■ 볼뉴머는 미국 시장에서 '에버레스(Everesse)'라는 제품명으로 판매됨.</p>
+          <p>■ 테니스 선수 세레나 윌리엄스는 자신의 사회관계망서비스(SNS)에 에버레스 시술 경험을 올렸으며, 모델 위니 할로우 역시 관련 시술 콘텐츠에 참여했음.</p>
+          <p>■ 배우 바네사 허진스는 얼굴과 목, 복부 시술 과정을 담은 콘텐츠를 공개했음.</p>
+          <p>■ 허진스는 시술 과정이 편안했고 피부가 탄탄해진 느낌이 들었다고 말했음.</p>
+      </div>
+      <div class="news-stocks">
+        <span class="stocks-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('show');">관련주 <span class="arrow">&#9654;</span></span>
+        <div class="stocks-list">
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A214150" target="_blank" class="stock-pill" style="text-decoration:none;">클래시스</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A199550" target="_blank" class="stock-pill" style="text-decoration:none;">레이저옵텍</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A069620" target="_blank" class="stock-pill" style="text-decoration:none;">대웅제약</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A214450" target="_blank" class="stock-pill" style="text-decoration:none;">파마리서치</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A086900" target="_blank" class="stock-pill" style="text-decoration:none;">메디톡스</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A483650" target="_blank" class="stock-pill" style="text-decoration:none;">달바글로벌</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A000100" target="_blank" class="stock-pill" style="text-decoration:none;">유한양행</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A336570" target="_blank" class="stock-pill" style="text-decoration:none;">원텍</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A084110" target="_blank" class="stock-pill" style="text-decoration:none;">휴온스글로벌</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A240550" target="_blank" class="stock-pill" style="text-decoration:none;">동방메디컬</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 비철금속 -->
+<div class="slide" data-label="비철금속">
+  <div class="slide-fill">
+    <div class="sec-header">
+      <div>
+        <div class="stag blue">&#128196; 비철금속</div>
+        <div class="stitle">알루미늄 공급 불안 커지나…알루미늄 수요 확대에 소재주 관심</div>
+      </div>
+    </div>
+    <div class="news-card news-single flex1">
+      <div class="news-headline">알루미늄 공급 불안 커지나…알루미늄 수요 확대에 소재주 관심</div>
+      <a href="https://www.pinpointnews.co.kr/news/articleView.html?idxno=516526" target="_blank" class="news-url">pinpointnews.co.kr</a>
+      <div class="news-body">
+          <p>■ 알루미늄을 둘러싼 글로벌 시장의 시선이 공급 불안과 수요 변화에 쏠리고 있음.</p>
+          <p>■ 거래대금 상위 기업인 알코아는 시간외 거래에서 36.68달러로 전 거래일보다 <span class="highlight">0.32%</span> 상승했음.</p>
+          <p>■ 시가총액 1위인 알코아는 약 96억5000만달러 규모로, 미국 알루미늄 산업을 대표하는 기업임.</p>
+          <p>■ 센추리 알루미늄은 27.97달러로 보합을 나타냈으며, 콘스텔리움은 21.40달러로 <span class="highlight">0.37%</span> 하락했음.</p>
+          <p>■ 카이저 알루미늄도 107.60달러로 보합권에 머물렀음.</p>
+      </div>
+      <div class="news-stocks">
+        <span class="stocks-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('show');">관련주 <span class="arrow">&#9654;</span></span>
+        <div class="stocks-list">
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A060480" target="_blank" class="stock-pill" style="text-decoration:none;">국일신동</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A354320" target="_blank" class="stock-pill" style="text-decoration:none;">알멕</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A006110" target="_blank" class="stock-pill" style="text-decoration:none;">삼아알미늄</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A128660" target="_blank" class="stock-pill" style="text-decoration:none;">피제이메탈</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A103140" target="_blank" class="stock-pill" style="text-decoration:none;">풍산</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A025820" target="_blank" class="stock-pill" style="text-decoration:none;">이구산업</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A009520" target="_blank" class="stock-pill" style="text-decoration:none;">포스코엠텍</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A186230" target="_blank" class="stock-pill" style="text-decoration:none;">그린플러스</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A010130" target="_blank" class="stock-pill" style="text-decoration:none;">고려아연</a>
+          <a href="https://www.tradingview.com/chart/?symbol=KRX%3A198940" target="_blank" class="stock-pill" style="text-decoration:none;">한주라이트메탈</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </div>
+
+  <div class="bottom-bar">
+    <div class="slide-counter"><span id="cur">1</span> / <span id="tot">8</span></div>
+    <div class="slide-dots" id="dots"></div>
+    <div class="nav-buttons">
+      <button class="auto-btn" id="autoBtn" onclick="toggleAuto()">&#9654; Auto 10s</button>
+      <button class="nav-btn" onclick="go(current-1)">&#9664;</button>
+      <button class="nav-btn" onclick="go(current+1)">&#9654;</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let current=0,autoId=null;
+const w=document.getElementById('slidesWrapper'),
+      slides=w.children,
+      total=slides.length,
+      pb=document.getElementById('progressBar'),
+      dc=document.getElementById('dots');
+
+document.getElementById('tot').textContent=total;
+
+for(let i=0;i<total;i++){
+  const label=slides[i].getAttribute('data-label')||('S'+(i+1));
+  const d=document.createElement('div');
+  d.className='dot-item'+(i===0?' active':'');
+  d.innerHTML=`<div class="dot-bar"></div><div class="dot-label">${label}</div>`;
+  d.onclick=()=>go(i);
+  dc.appendChild(d);
+}
+
+function go(i){
+  if(i<0)i=total-1;if(i>=total)i=0;
+  current=i;
+  w.style.transform=`translateX(-${current*100}vw)`;
+  document.getElementById('cur').textContent=current+1;
+  pb.style.width=`${((current+1)/total)*100}%`;
+  document.querySelectorAll('.dot-item').forEach((d,j)=>d.classList.toggle('active',j===current));
+}
+
+function toggleAuto(){
+  const b=document.getElementById('autoBtn');
+  if(autoId){clearInterval(autoId);autoId=null;b.classList.remove('on');b.innerHTML='&#9654; Auto 10s';}
+  else{autoId=setInterval(()=>go(current+1),10000);b.classList.add('on');b.innerHTML='&#9724; Stop';}
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(current+1);}
+  if(e.key==='ArrowLeft'){e.preventDefault();go(current-1);}
+});
+
+go(0);
+</script>
+
+</body>
+</html>
